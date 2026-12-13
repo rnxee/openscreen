@@ -456,6 +456,13 @@ interface Window {
 			canceled?: boolean;
 			error?: string;
 		}>;
+		readProjectForImport: () => Promise<{
+			success: boolean;
+			path?: string;
+			project?: unknown;
+			message?: string;
+			canceled?: boolean;
+		}>;
 		loadCurrentProjectFile: () => Promise<{
 			success: boolean;
 			path?: string;
@@ -549,7 +556,7 @@ interface Window {
 			width: number;
 			height: number;
 		}) => void;
-		showCountdownOverlay: (value: number, runId: number) => Promise<void>;
+		showCountdownOverlay: (value: number, runId: number) => Promise<boolean>;
 		setCountdownOverlayValue: (value: number, runId: number) => Promise<void>;
 		hideCountdownOverlay: (runId: number) => Promise<void>;
 		onCountdownOverlayValue: (

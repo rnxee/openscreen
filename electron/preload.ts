@@ -465,6 +465,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 	loadProjectFile: (projectFolder?: string) => {
 		return ipcRenderer.invoke("load-project-file", projectFolder);
 	},
+	readProjectForImport: () => ipcRenderer.invoke("read-project-for-import"),
 	loadProjectFileFromPath: (filePath: string) => {
 		return ipcRenderer.invoke("load-project-file-from-path", filePath);
 	},
@@ -624,6 +625,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
 		const listener = (_event: unknown, value: number | null, runId: number) =>
 			callback(value, runId);
 		ipcRenderer.on("countdown-overlay-value", listener);
+		ipcRenderer.send("countdown-overlay-ready");
 		return () => ipcRenderer.removeListener("countdown-overlay-value", listener);
 	},
 	notifyCountdownOverlayCleared: (runId: number) => {
